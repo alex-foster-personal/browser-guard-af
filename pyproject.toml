@@ -1,0 +1,25 @@
+[project]
+name = "browser-guard-af"
+version = "0.1.0"
+description = "Memory guard for Playwright browsers on macOS"
+readme = "README.md"
+license = "Apache-2.0"
+requires-python = ">=3.12"
+dependencies = ["psutil==7.2.2"]
+
+[dependency-groups]
+dev = ["pytest>=8,<10", "mypy>=1.15,<2", "ruff>=0.12,<1", "types-psutil>=7,<8"]
+
+[tool.mypy]
+strict = true
+
+[tool.ruff]
+line-length = 100
+
+[tool.ruff.lint]
+select = ["E", "F", "I", "UP"]
+
+[tool.pytest.ini_options]
+pythonpath = ["."]
+testpaths = ["tests"]
+markers = ["live: launches a real browser or launchd job; needs BROWSER_GUARD_LIVE=1"]

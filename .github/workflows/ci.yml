@@ -1,0 +1,23 @@
+name: ci
+on:
+  push:
+  pull_request:
+permissions:
+  contents: read
+jobs:
+  test:
+    runs-on: macos-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@34e114876b0b11c390a56381ad16ebd13914f8d5 # v4.3.1
+        with:
+          persist-credentials: false
+      - run: pipx install uv==0.12.4
+      - run: uv sync --locked
+      - run: uvx --from playwright==1.66.1 playwright install chromium
+      - run: uv run ruff check .
+      - run: uv run ruff format --check .
+      - run: uv run mypy browser_guard.py tests
+      - run: uv run python -m pytest -q -rs
+        env:
+          BROWSER_GUARD_LIVE: "1"
