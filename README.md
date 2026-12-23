@@ -4,6 +4,8 @@ Started Sun 6 Sep 2026 as a private tool. This public copy was cleaned up and pu
 
 A per-user macOS watchdog that stops runaway Playwright browsers from using up the machine's memory. It is for people who run many automated browsers on a Mac, for example test suites or coding agents, and who would rather lose a browser than the whole desktop session.
 
+![The memory of two stand-in test browsers is measured, the one far over the limit is stopped, and the small one keeps running.](docs/demo.svg)
+
 **It kills browsers.** In enforcing mode, any Playwright browser over budget is terminated and its work is lost, including a large test you meant to run. The program that launched it sees an ordinary browser crash.
 
 ## Requirements
